@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0f0e0c;
+  --surface: #1a1814;
+  --surface2: #242018;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #f5f0e8;
+  --muted: #8a8070;
+  --border: #2e2a22;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-lora), Georgia, serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Prose styles for post content */
+.poetry-prose p { margin-bottom: 1.4rem; line-height: 1.9; color: #d4cfc6; }
+.poetry-prose h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold-light); margin: 2rem 0 1rem; }
+.poetry-prose h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin: 1.5rem 0 0.8rem; }
+.poetry-prose ul, .poetry-prose ol { padding-left: 1.5rem; margin-bottom: 1.2rem; color: #d4cfc6; }
+.poetry-prose li { margin-bottom: 0.4rem; line-height: 1.8; }
+.poetry-prose blockquote { border-left: 3px solid var(--gold); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--gold-light); }
+.poetry-prose strong { color: var(--cream); font-weight: 600; }
+
+/* Gold divider */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto;
 }
