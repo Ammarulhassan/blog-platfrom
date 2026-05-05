@@ -3,9 +3,10 @@ import { connectDB } from "@/lib/db";
 import { withAuth } from "@/middleware/auth";
 import Post from "@/models/Post";
 
-export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   await connectDB();
-  const post = await Post.findById(params.id).populate("author", "name avatar bio");
+  const { id } = await params;
+  const post = await Post.findById(id).populate("author", "name avatar bio");
   if (!post) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ post });
 }
